@@ -1,5 +1,6 @@
 package com.example.myapplication;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -84,7 +85,8 @@ public class MainActivity extends AppCompatActivity {
                             @Override
                             public void onComplete(@NonNull Task<AuthResult> task) {
                                 if (task.isSuccessful()) {
-                                    Toast.makeText(MainActivity.this, "Logged in successfully", Toast.LENGTH_SHORT).show();
+                                    Intent intent = new Intent(MainActivity.this, MainActivity2.class);
+                                    startActivity(intent);
                                 } else {
                                     Toast.makeText(MainActivity.this, "Log in failed: " + task.getException().getMessage(), Toast.LENGTH_LONG).show();
                                     Log.e("FirebaseAuth", "Login failed", task.getException());
